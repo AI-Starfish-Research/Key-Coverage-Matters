@@ -1,0 +1,28 @@
+# Clinical and derived sensitive artifacts
+data/
+datasets/
+clinical_data/
+annotations/
+label_studio_exports/
+predictions/
+outputs/
+runs/
+checkpoints/
+models/
+*.jsonl
+
+# Credentials and local configuration
+.env
+.env.*
+secrets/
+credentials/
+*_local.json
+*.key
+*.pem
+
+# Python and editor artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.DS_Store

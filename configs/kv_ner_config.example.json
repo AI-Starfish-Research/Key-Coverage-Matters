@@ -1,0 +1,37 @@
+{
+  "model_name_or_path": "bert-base-multilingual-cased",
+  "tokenizer_name_or_path": "bert-base-multilingual-cased",
+  "model_dir": "runs/kv_ner/best",
+  "label_map": {
+    "KEY": "KEY",
+    "VALUE": "VALUE",
+    "HOSPITAL": "HOSPITAL"
+  },
+  "max_seq_length": 512,
+  "label_all_tokens": true,
+  "data": {
+    "input_files": ["data/label_studio_export.json"],
+    "output_dir": "data/kv_ner_prepared",
+    "train_ratio": 0.9,
+    "seed": 42
+  },
+  "train": {
+    "data_path": "data/kv_ner_prepared/train.json",
+    "val_data_path": "data/kv_ner_prepared/val.json",
+    "output_dir": "runs/kv_ner",
+    "train_batch_size": 8,
+    "eval_batch_size": 16,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.03,
+    "num_train_epochs": 6,
+    "warmup_ratio": 0.05,
+    "max_grad_norm": 1.0,
+    "dropout": 0.2
+  },
+  "predict": {
+    "input_path": "data/eval.json",
+    "output_path": "runs/kv_ner/predictions.json",
+    "model_dir": "runs/kv_ner/best",
+    "batch_size": 16
+  }
+}
