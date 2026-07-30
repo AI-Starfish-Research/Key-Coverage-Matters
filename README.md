@@ -14,6 +14,8 @@ Semi-Structured Extraction of OCR Clinical Reports**.
   extraction, DocILE, OCR-noise, TCGA bootstrap, and unseen-surface-key
   analyses.
 - `configs/`: path-free configuration templates.
+- `resources/`: reviewed field-level inventory and alias snapshots, plus
+  hand-authored synthetic schema examples.
 
 The code is released without trained checkpoints, predictions, OCR text,
 clinical reports, Label Studio exports, internal endpoints, database access,
@@ -23,11 +25,11 @@ or credentials.
 
 The original clinical reports cannot be released because they are patient data.
 This repository therefore contains no patient-level data, images, OCR output,
-annotation export, or model prediction. The canonical inventory, alias mapping,
-and de-identified/synthetic examples remain **pending a separate privacy and
-sensitive-information review**; they are not included in this initial code
-snapshot. Public-benchmark data are not vendored: obtain DocILE and TCGA assets
-from their respective official sources under their licences.
+annotation export, or model prediction. The released inventory and alias files
+contain field labels only; their precise snapshot scope is documented in
+`resources/README.md`. The examples are synthetic rather than de-identified
+clinical excerpts. Public-benchmark data are not vendored: obtain DocILE and
+TCGA assets from their respective official sources under their licences.
 
 ## Quick start
 
@@ -68,9 +70,10 @@ validation of the proposed extractor.
 
 - [x] Source code and path-free configuration templates
 - [x] No clinical data, model predictions, credentials, or internal hosts
-- [ ] Canonical key inventory and alias mappings after privacy review
-- [ ] Synthetic/de-identified example after privacy review
-- [ ] Tagged release and licence selection before final submission
+- [x] Reviewed field-level canonical inventory and alias mappings
+- [x] Hand-authored synthetic examples
+- [x] Fixed source tag: `v0.1.0-camera-ready`
+- [ ] Licence selection before final submission
 
 ## Citation
 
